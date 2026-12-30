@@ -1,0 +1,33 @@
+\begin{tikzpicture}[font=\small,>=stealth]
+\definecolor{mixblue}{RGB}{42,100,146}
+\definecolor{mixred}{RGB}{183,74,58}
+\begin{scope}[shift={(0,0)}]
+\node[anchor=west,font=\bfseries] at (-.4,3.7) {(a)};
+\coordinate (i0) at (.3,1);
+\coordinate (i1) at (2.8,1);
+\coordinate (i2) at (1.55,2.95);
+\draw[->,shorten >=4.5mm,shorten <=4.5mm,line width=1.2pt,mixblue] (i0) -- (i1);
+\draw[->,shorten >=4.5mm,shorten <=4.5mm,line width=.8pt,gray!60] (i1) -- (i2);
+\draw[->,shorten >=4.5mm,shorten <=4.5mm,line width=.8pt,gray!60] (i2) -- (i0);
+\foreach \v/\j in {i0/0,i1/1,i2/2}{
+  \node[circle,draw=mixblue,fill=white,minimum size=8mm] at (\v) {$e_\j$};
+}
+\node[align=center] at (1.55,.05) {$e_{i+1}+t e_i$};
+\node[align=center,text=mixred] at (1.55,-.55) {$a e_{i+1}+(r+ta)e_i$};
+\end{scope}
+\begin{scope}[shift={(6.3,.05)},x=.64cm,y=.64cm]
+\node[anchor=west,font=\bfseries] at (-1.1,5.65) {(b)};
+\draw[step=1,gray!35,thin] (-.5,-.5) grid (4.5,4.5);
+\foreach \i in {0,...,4} {
+ \node[below] at (\i,-.5) {\i};
+ \node[left] at (-.5,\i) {\i};
+}
+\foreach \j/\u in {0/0,1/1,2/3,3/2,4/4}{
+ \fill[mixblue] (\j-.48,\u-.48) rectangle (\j+.48,\u+.48);
+ \node[white] at (\j,\u) {$1$};
+}
+\node[above] at (2,4.8) {$\mathbf1_{u=\pi(y)}$};
+\node[below] at (2,-1) {$y$};
+\node at (-1.65,2) {$u$};
+\end{scope}
+\end{tikzpicture}

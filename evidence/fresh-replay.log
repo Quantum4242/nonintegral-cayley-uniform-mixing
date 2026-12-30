@@ -1,0 +1,71 @@
+Lean 4.36.0 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+PASS compile + official leanchecker CyclePilotMatrix
+'CyclePilotMatrix.evolution_diagonalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclePilotMatrix.evolution_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclePilotMatrix.spectrum4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclePilotMatrix.uniform4_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclePilotMatrix.cycle4_finiteLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS compile + official leanchecker BentFourier
+'BentFourier.vector_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BentFourier.Fourier_select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BentFourier.Fourier_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS compile + official leanchecker CayleyPhysical
+'CayleyPhysical.diagonalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyPhysical.evolution_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS compile + official leanchecker BentLineIdentity
+'BentLineIdentity.plane_replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BentLineIdentity.inverse_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS compile + official leanchecker BentCayleyBridge
+'BentCayleyBridge.pairch_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BentCayleyBridge.flat_evolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS compile + official leanchecker BentSpectrum
+'BentSpectrum.line_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BentSpectrum.line_family_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS compile + official leanchecker BentPhase
+BentPhase.lean:25:18: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+BentPhase.lean:25:18: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+BentPhase.lean:42:2: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+BentPhase.lean:42:6: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+BentPhase.lean:42:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'BentPhase.actual_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS compile + official leanchecker BentIrrational
+'BentIrrational.no_positive_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BentIrrational.irrational_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS compile + official leanchecker CayleyPhysicalEigen
+'CayleyPhysicalEigen.adjacency_eigenvector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyPhysicalEigen.evolution_eigenvector' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS compile + official leanchecker CyclicLines
+'CyclicLines.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicLines.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS compile + official leanchecker CyclicGraph
+'CyclicGraph.zero_not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicGraph.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicGraph.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicGraph.global_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS compile + official leanchecker CyclicObstruction
+'CyclicObstruction.irrational_ev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicObstruction.phase_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicObstruction.witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS compile + official leanchecker GraphReadout
+'GraphReadout.connected_of_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphReadout.mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphReadout.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS compile + official leanchecker CayleyAnswer
+'CayleyAnswer.counterexample_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS compile + official leanchecker CayleyPublication
+'CayleyPublication.example_valency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyPublication.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyPublication.valency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CayleyPublication.example_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+ALL FRESH COMPILE AND OFFICIAL REPLAY PASS 15/15

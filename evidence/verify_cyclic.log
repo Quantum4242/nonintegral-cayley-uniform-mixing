@@ -1,0 +1,2 @@
+p=5 n=3: vertices=15625, degree=602, witness=150+2cos(2pi/5); exact congruence PASS, numerical max probability error=4.2e-19
+p=7 n=3: vertices=117649, degree=2648, witness=735+2cos(2pi/7); exact congruence PASS, numerical max probability error=1.07e-19

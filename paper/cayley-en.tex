@@ -1,0 +1,108 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,geometry,tikz,float,hyperref}
+\geometry{margin=25mm}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,pdfauthor={}}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\I}{\mathrm i}
+\title{Nonintegral Cayley Graphs with Instantaneous Uniform Mixing}
+\author{}
+\date{30 December 2026}
+\begin{document}
+\begin{center}{\LARGE\bfseries Nonintegral Cayley Graphs with Instantaneous Uniform Mixing\par}\vspace{0.7em}{\small 30 December 2026\par}\end{center}\vspace{0.5em}
+\begin{abstract}
+For every prime $p\ge5$ and integer $n\ge3$, we construct an explicit connected simple Cayley graph on $\F_p^{2n}$ exhibiting global instantaneous uniform mixing at $2\pi/p^2$, with an irrational adjacency eigenvalue and an infinite-order eigenvalue of its propagator at that time. The construction answers negatively the integrality question of Godsil and Zhan and the propagator root-of-unity question of Coutinho and Guo; it also disproves Mullin's nonexistence conjecture for Cayley graphs over $(\mathbb Z/q\mathbb Z)^d$ with $q\ge5$. The proof realizes a permutation Fourier phase by disjoint punctured lines and preserves its flat transform upon adding a vertical antipodal pair. The main theorem is checked in Lean using the actual simple graph, adjacency matrix and matrix exponential.
+\end{abstract}
+\section{Introduction}
+For a finite simple graph with adjacency matrix $A$, put $U(t)=\exp(\I tA)$. Global instantaneous uniform mixing at time $t>0$ means $|U(t)_{uv}|^2=1/N$ for every pair of vertices, where $N$ is the order of the graph. This is a single common observation time, not an average over a distribution of times.
+The existence of the phenomenon for elementary abelian groups of prime exponent at least five was questioned by Mullin \cite{mullin}; Godsil and Zhan \cite{gz} asked whether mixing Cayley graphs must be integral and identified exponent five as a natural test. Coutinho and Guo \cite{cg}, Open Problem 3.1, asked whether all eigenvalues of the propagator at a uniform mixing time have finite multiplicative order. These questions concern distinct spectral restrictions. Our construction disproves all three restrictions simultaneously, using ordinary unweighted undirected graphs. The recent circulant classification of Cao and Luo \cite{caoluo} concerns a cyclic underlying group and does not apply to the elementary abelian groups here. Chiral quantum walks with signed or oriented couplings \cite{chiral} are also a distinct model.
+
+The conceptual difficulty is that integrality and finite-order eigenphases are properties of the complete spectrum, whereas mixing constrains only the moduli of the propagator entries. To separate these constraints we realize a phase with a permutation-selected Fourier transform and then multiply it by a nontrivial phase defined on just one block of the frequency variables. The graph construction realizes both steps with positive unit edge weights, rather than merely selecting unconstrained spectral phases.
+\begin{theorem}\label{main}
+For every prime $p\ge5$, $n\ge3$, there exists an explicit connected, unweighted simple Cayley graph on $\F_p^n\times\F_p^n$ of degree
+\[
+D=\frac{np^2(p-1)^2}{2}+2
+\]
+with global instantaneous uniform mixing at $\tau=2\pi/p^2$. It has an irrational real adjacency eigenvalue $\lambda$ for which $e^{\I\tau\lambda}$ is not a root of unity.
+\end{theorem}
+\section{Graph realization of the Fourier phase}
+Use indices modulo $n$, standard basis vectors $e_i$, and let $[a]_p$ denote the least nonnegative residue. For $a,t\in\F_p$, $0\le r<[-a]_p$, define
+\[
+v_{i,a,r,t}=(e_{i+1}+te_i,\; ae_{i+1}+(r+ta)e_i).
+\]
+Let $S_0$ consist of $c v_{i,a,r,t}$ for all indicated indices and $c\in\F_p^\times$, and set $S=S_0\cup\{\pm(0,e_0)\}$. The graph joins $u$ and $v$ when $v-u\in S$. Figure~\ref{fig:mechanism} illustrates the two combinatorial structures used in the proof.
+\begin{figure}[htbp]
+\centering\input{figure-selection}
+\caption{Construction and Fourier selection. (a) The oriented cyclic edge is an index-support device for two coordinate blocks; the actual Cayley graph is undirected. (b) For $p=5$, coordinatewise inversion selects exactly one $y$ for each $u$. The full $n$-coordinate selection is its tensor product, so an arbitrary phase depending only on $y$ changes the output phase but not its modulus.}
+\label{fig:mechanism}
+\end{figure}
+\begin{lemma}
+All scaled vectors in $S_0$ are distinct and their first blocks are nonzero.
+\end{lemma}
+\begin{proof}
+A first block has either singleton support $\{i+1\}$ or two-element support $\{i,i+1\}$. Because $n\ge3$, the latter determines a unique oriented cyclic edge, while the former identifies $i$ immediately. Its coordinates determine $c$ and $t$; the second block then determines $a$ and $r$ in the field. The specified interval for $r$ has length less than $p$, so its integer representative is unique.
+\end{proof}
+Thus $S_0$ is the disjoint union of $m=np^2(p-1)/2$ punctured lines. Both added vectors are nonzero, distinct and vertical, so $S$ is symmetric, zero-free and has cardinality $D$.
+For frequency $(x,y)\in\F_p^{2n}$ let $W(x,y)$ count the directions with nonzero dot product against $(x,y)$. Write $b(z)=1$ if $z\ne0$ and $0$ otherwise, as a field element. For $A,B\in\F_p$ one has
+\[
+\sum_{t\in\F_p}b(A+tB)=-b(B).
+\]
+Indeed, if $B=0$ the left side is zero modulo $p$, and otherwise exactly $p-1$ terms are nonzero. Applying this to the directions gives
+\begin{align*}
+W(x,y)&\equiv\sum_{i,a}\big(-[-a]_p\big)b(x_i+ay_i)\\
+&=\sum_{i,a}a b(x_i+ay_i)=\sum_i x_i y_i^{-1}\pmod p,
+\end{align*}
+where $0^{-1}=0$. The last identity follows from $\sum_a a=0$ and the unique excluded value $a=-x_i/y_i$ when $y_i\ne0$; when $y_i=0$ the weighted sum vanishes.
+\section{Exact mixing and spectral obstruction}
+Write $\zeta=e^{2\pi\I/p}$. The additive characters diagonalize the Cayley adjacency. Each punctured line contributes $p-1$ or $-1$ according as its dot product vanishes or not. Consequently its actual eigenvalue at frequency $(x,y)$ is
+\[
+\Lambda(x,y)=(p-1)m-pW(x,y)+2\cos(2\pi [y_0]_p/p).
+\]
+At $\tau=2\pi/p^2$ the eigenphase is
+\[
+e^{\I\tau\Lambda(x,y)}=\gamma\zeta^{-x\cdot\pi(y)}g(y),
+\quad
+\pi(y)=(y_i^{-1})_i,\quad |g(y)|=1,
+\]
+where $\gamma=e^{\I\tau(p-1)m}$ and $g(y)$ is the exponential of the cosine term. The permutation $\pi$ is an involution. Choose the normalized character eigenvectors $p^{-n}\zeta^{x\cdot u+y\cdot v}$; character orthogonality then gives the following column for every displacement $(u,v)$
+\begin{align*}
+U(\tau)_{(u,v),0}
+ &=\frac{\gamma}{p^{2n}}\sum_{y}g(y)\zeta^{v\cdot y}
+              \sum_x\zeta^{x\cdot(u-\pi(y))}\\
+ &=\frac{\gamma}{p^n}g(\pi^{-1}(u))\zeta^{v\cdot\pi^{-1}(u)}.
+\end{align*}
+All entries have modulus $p^{-n}$ by translation invariance. If the graph were disconnected, the exponential would be block diagonal across its components, contrary to the nonzero entries. This proves global mixing and connectivity.
+At $(x,y)=(0,e_0)$ the eigenvalue is an integer plus $2\cos(2\pi/p)$. If the latter were rational, $\zeta$ would satisfy a rational quadratic equation, impossible since the degree of $\zeta$ over $\mathbb Q$ is $p-1\ge4$. Therefore $\lambda=\Lambda(0,e_0)$ is irrational. If its propagator eigenphase had positive order $k$, then $k\lambda/p^2\in\mathbb Z$, a contradiction. This proves Theorem~\ref{main}.
+\section{Invariance under vertical spectral perturbations}
+The Fourier mechanism is the classical permutation construction underlying Maiorana--McFarland bent functions \cite{bent}. Cao also considered bent characteristic functions of binary connection sets in the earlier preprint \cite{cao}. The new graph step is the explicit odd-prime realization of the phase by distinct unweighted connection vectors. In particular, let $T\subseteq\F_p^n\setminus\{0\}$ be any symmetric set and replace the pair $\pm(0,e_0)$ by $\{0\}\times T$. This keeps the graph simple because every vector of $S_0$ has nonzero first block. The adjacency is a sum of two commuting convolution matrices,
+\[
+A=A_0+I\otimes A_T.
+\]
+Its new spectral multiplier is $g_T(y)=\exp(\I\tau\sum_{s\in T}\zeta^{y\cdot s})$, with $|g_T(y)|=1$ by symmetry. The inner character sum remains unchanged, proving uniform mixing for every such perturbation. At $2\pi k/p^2$ with $k$ a positive integer not divisible by $p$, the same argument applies with permutation $k\pi$. This is an analytic extension of the certified theorem.
+
+In particular the empty perturbation produces an integral, uniformly mixing Cayley graph, and a single antipodal pair breaks integrality without sacrificing the probability readout. The empty-set case contradicts Proposition 3 of Cao's withdrawn preprint \cite{cao}. The proof of its Corollary 8 identifies two weight-dependent sums using a vector-space isomorphism; such an isomorphism need not preserve Hamming weight. We distinguish this point from the withdrawal notice, which refers to a different theorem.
+
+Neither mixing nor rank-one probability readout implies that the unitary dynamics lose coherence. In fact $U(\tau)$ is a complex Hadamard matrix after multiplication by $\sqrt N$. The trivial character gives its eigenphase $e^{\I\tau D}$ of finite order. The ratio of the irrational witness's eigenphase to this phase has infinite order. Thus no positive power of $U(\tau)$ is a scalar multiple of the identity, even though all position-readout probabilities are uniform. This is a direct physical distinction between equal populations and finite-order coherent evolution.
+
+\section{Scope and reproducibility}
+\begin{table}[H]
+\centering\small
+\begin{tabular}{p{.35\linewidth}p{.38\linewidth}p{.18\linewidth}}
+\toprule
+Source & Statement's restriction & Outcome\\\midrule
+Mullin (2013), 9.1.1 & Nonexistence on $(\mathbb Z/q\mathbb Z)^d$, $q\ge5$ & False\\
+Godsil--Zhan (2017), Q3 & Integral adjacency spectrum & False\\
+Coutinho--Guo (2024), OP 3.1 & Root-of-unity propagator spectrum & False\\
+Mullin 9.1.2; Godsil--Zhan Q4 & $t/\pi\in\mathbb Q$ at mixing & Not addressed\\
+\bottomrule
+\end{tabular}
+\caption{Exact logical scope of Theorem~\ref{main}.}
+\end{table}
+For $p=5,n=3$, the graph has 15,625 vertices and degree 602. Its eigenvalue at $(0,e_0)$ is $150+2\cos(2\pi/5)$, as the direction count is $W(0,e_0)=90$ and $m=150$. The construction does not require a graph search. For fixed $n$, the degree is of order $p^4$ while the order is $p^{2n}$; we claim neither minimal order nor optimal degree. The exact modular weight identity and an independent numerical FFT check at this instance serve only as diagnostics.
+The accompanying Lean theorem \texttt{CayleyAnswer.\allowbreak counterexample\_family} establishes the main result using Mathlib's additive Cayley graph, its adjacency matrix and the actual matrix exponential at the same positive time. The 15-module project (including the reused matrix-exponential module) was freshly compiled and replayed with Lean 4.36.0; the final axiom audit lists only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The order and actual neighbour-set cardinalities, including the five-element-field example, are separately certified by \texttt{CayleyPublication}. The arbitrary vertical-set and repeated-time extensions are analytic corollaries, not separate formally certified theorems in this version. The manuscript and certificates have not undergone journal peer review.
+\paragraph{AI-use declaration.}
+This work was developed through collaboration between a human researcher and AI systems, including problem selection, mathematical exploration, formalization, computational checks, literature review and manuscript preparation. Machine verification applies to the specified formal theorem, not to claims of literature priority.
+\input{references}
+\end{document}

@@ -1,0 +1,17 @@
+name: Pinned Lean replay
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Check file hashes
+        run: sha256sum -c SHA256SUMS
+      - name: Compile and replay all project modules
+        run: bash scripts/replay.sh

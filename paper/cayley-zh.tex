@@ -1,0 +1,117 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\newfontfamily\latinfont{Latin Modern Roman}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\usepackage{amsmath,amssymb,amsthm,booktabs,geometry,tikz,float,hyperref}
+\geometry{margin=25mm}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,pdfauthor={}}
+\setlength{\emergencystretch}{3em}
+\theoremstyle{definition}\newtheorem{theorem}{定理}
+\newtheorem{lemma}{引理}
+\renewcommand{\proofname}{证明}
+\newcommand{\F}{\mathbb F}
+\newcommand{\I}{\mathrm i}
+\title{具有瞬时均匀混合的非整数谱 Cayley 图}
+\author{}
+\date{2026年12月30日}
+\begin{document}
+\begin{center}{\LARGE\bfseries 具有瞬时均匀混合的非整数谱 Cayley 图\par}\vspace{0.7em}{\small 2026年12月30日\par}\end{center}\vspace{0.5em}
+\begin{abstract}
+对任意素数 $p\ge5$ 和整数 $n\ge3$，本文在 $\F_p^{2n}$ 上显式构造连通简单 Cayley 图，使之在 $2\pi/p^2$ 时刻实现全局瞬时均匀混合，同时具有无理邻接特征值以及无限阶演化算符特征值。该构造否定 Godsil--Zhan 的整谱必要性问题、Coutinho--Guo 的演化特征值单位根问题，以及 Mullin 关于 $(\mathbb Z/q\mathbb Z)^d$（$q\ge5$）上的 Cayley 图不存在均匀混合的猜想。证明通过互不相交的去原点直线实现置换 Fourier 相位，再添加一对纵向连接以改变谱而保持混合概率。主定理已在 Lean 中基于实际简单图、邻接矩阵与矩阵指数完成形式化。
+\end{abstract}
+\section{问题背景}
+设有限简单图的邻接矩阵为 $A$，令 $U(t)=\exp(\I t A)$。若存在 $t>0$ 使所有顶点对均满足 $|U(t)_{uv}|^2=1/N$，其中 $N$ 为顶点总数，则称图具有全局瞬时均匀混合。这里采用同一确定观测时刻，不对时刻进行随机平均。
+Mullin \cite{mullin} 猜想指数至少为五的此类 Cayley 图不存在均匀混合。Godsil 和 Zhan \cite{gz} 询问均匀混合的 Cayley 图是否必为整谱图，并明确提出五元情形作为寻找反例的目标。Coutinho 和 Guo \cite{cg} 的开放问题 3.1 则询问均匀混合时刻的演化算符是否必具有单位根谱。这三个不同的限制由下述无权无向图构造同时否定。Cao 和 Luo 的近期循环 Cayley 图分类 \cite{caoluo} 针对底群为循环群的情形，不能用于本文的高维初等阿贝尔群。带符号或定向耦合的手征量子行走 \cite{chiral} 也是不同模型。
+
+上述问题的共同困难在于，整数谱与单位根谱约束全部特征值，而均匀混合仅约束演化矩阵各元素的模。本文先实现一种由置换选择的 Fourier 相位，再乘以仅依赖一个频率坐标块的非平凡单位模因子。两个步骤均由无权图的实际连接集实现，不需要自由选取不受哈密顿量约束的相位。
+\begin{theorem}\label{main}
+对任意素数 $p\ge5$、整数 $n\ge3$，存在 $\F_p^n\times\F_p^n$ 上的显式连通无权简单 Cayley 图，其度数为
+\[
+D=\frac{np^2(p-1)^2}{2}+2,
+\]
+且在 $\tau=2\pi/p^2$ 实现全局瞬时均匀混合。该图有无理实邻接特征值 $\lambda$，且 $e^{\I\tau\lambda}$ 不是单位根。
+\end{theorem}
+\section{Fourier 相位的图实现}
+取模 $n$ 下标和标准基 $e_i$，以 $[a]_p$ 表示最小非负剩余。对 $a,t\in\F_p$ 和 $0\le r<[-a]_p$，定义
+\[
+v_{i,a,r,t}=(e_{i+1}+te_i,\;ae_{i+1}+(r+ta)e_i).
+\]
+令 $S_0$ 为所有上述向量的非零数乘 $cv_{i,a,r,t}$，其中 $c\in\F_p^\times$；令 $S=S_0\cup\{\pm(0,e_0)\}$。图中两顶点相邻当且仅当其差属于 $S$。图~\ref{fig:mechanism} 示意证明中使用的两种组合结构。
+\begin{figure}[htbp]
+\centering\input{figure-selection}
+\caption{构造与 Fourier 选择机制。（a）有向环边只用于指示两个坐标块的支撑位置，实际 Cayley 图为无向图。（b）$p=5$ 时，域元素求逆置换使每个 $u$ 唯一选择一个 $y$；$n$ 个坐标对应此结构的张量积。因此仅依赖 $y$ 的额外相位只能改变输出相位，不改变振幅模。}
+\label{fig:mechanism}
+\end{figure}
+\begin{lemma}
+$S_0$ 的全部生成向量互不重复，且第一坐标块均非零。
+\end{lemma}
+\begin{proof}
+第一坐标块的支撑集为单点 $\{i+1\}$，或有向环边对应的集合 $\{i,i+1\}$。由于 $n\ge3$，双点支撑唯一确定有向环边，单点支撑亦唯一确定 $i$。第一块坐标进一步确定 $c,t$，第二块坐标确定域中的 $a,r$。$r$ 的取值区间长度小于 $p$，因此其整数代表唯一。
+\end{proof}
+于是 $S_0$ 为 $m=np^2(p-1)/2$ 条去原点直线的不交并。额外两个纵向向量非零且互异，不属于 $S_0$，故 $S$ 对称、不含零元并具有基数 $D$。
+对频率 $(x,y)\in\F_p^{2n}$，令 $W(x,y)$ 为点积非零的方向数，并用域元素 $b(z)$ 表示非零指示函数。对 $A,B\in\F_p$，
+\[
+\sum_{t\in\F_p}b(A+tB)=-b(B).
+\]
+若 $B=0$，左边在模 $p$ 意义下为零；反之恰有 $p-1$ 项非零。将此恒等式用于方向向量可得
+\begin{align*}
+W(x,y)&\equiv\sum_{i,a}(-[-a]_p)b(x_i+ay_i)\\
+&=\sum_{i,a}a b(x_i+ay_i)=\sum_i x_i y_i^{-1}\pmod p,
+\end{align*}
+其中规定 $0^{-1}=0$。最后一步利用 $\sum_a a=0$：当 $y_i\ne0$ 时，唯一被排除的值为 $a=-x_i/y_i$；当 $y_i=0$ 时加权和为零。
+\section{精确混合与谱障碍}
+记 $\zeta=e^{2\pi\I/p}$。加法特征标对角化 Cayley 邻接矩阵。每条去原点直线依点积是否为零贡献 $p-1$ 或 $-1$，实际邻接特征值为
+\[
+\Lambda(x,y)=(p-1)m-pW(x,y)+2\cos(2\pi[y_0]_p/p).
+\]
+在时刻 $\tau=2\pi/p^2$，相位具有结构
+\[
+e^{\I\tau\Lambda(x,y)}=\gamma\zeta^{-x\cdot\pi(y)}g(y),
+\quad \pi(y)=(y_i^{-1})_i,\quad |g(y)|=1,
+\]
+其中 $\gamma=e^{\I\tau(p-1)m}$，$g(y)$ 为余弦项的指数。$\pi$ 为对合置换。取归一化特征向量 $p^{-n}\zeta^{x\cdot u+y\cdot v}$，特征标正交性给出每个位移 $(u,v)$ 的跃迁振幅
+\begin{align*}
+U(\tau)_{(u,v),0}
+&=\frac{\gamma}{p^{2n}}\sum_y g(y)\zeta^{v\cdot y}
+\sum_x\zeta^{x\cdot(u-\pi(y))}\\
+&=\frac{\gamma}{p^n}g(\pi^{-1}(u))\zeta^{v\cdot\pi^{-1}(u)}.
+\end{align*}
+由平移不变性，每个矩阵元素的模均为 $p^{-n}$。若图不连通，则矩阵指数按连通分量分块，跨分量元素为零，与上述非零性质矛盾。
+取 $(x,y)=(0,e_0)$，特征值为整数加 $2\cos(2\pi/p)$。若后者为有理数，则 $\zeta$ 满足有理系数二次方程，和其在 $\mathbb Q$ 上次数 $p-1\ge4$ 矛盾。因此 $\lambda=\Lambda(0,e_0)$ 为无理数。若对应演化特征值具有正整数阶 $k$，则 $k\lambda/p^2\in\mathbb Z$，矛盾。定理得证。
+\section{纵向谱扰动不变性}
+上述 Fourier 机制来自经典 Maiorana--McFarland 弯曲函数的置换构造 \cite{bent}。Cao 此前的预印本也曾利用二元弯曲函数研究 cubelike 图 \cite{cao}。本文的主要数学步骤是在奇素数域上用互不重复的无权连接向量实现该相位。令 $T\subseteq\F_p^n\setminus\{0\}$ 为任意对称集合，将附加连接对 $\pm(0,e_0)$ 替换为 $\{0\}\times T$。由于 $S_0$ 中的向量第一块均非零，图仍为简单图。邻接矩阵可写成两个可交换卷积矩阵之和
+\[
+A=A_0+I\otimes A_T.
+\]
+相应的额外谱因子为 $g_T(y)=\exp(\I\tau\sum_{s\in T}\zeta^{y\cdot s})$。对称性保证 $|g_T(y)|=1$，内层特征标求和没有改变，因此任意此类纵向扰动仍保留均匀混合。若时刻为 $2\pi k/p^2$，且正整数 $k$ 不被 $p$ 整除，则使用置换 $k\pi$ 同样可以证明混合。这些是认证主定理的解析推广。
+
+特别地，空集扰动给出可混合的整数谱前驱图；添加一对纵向边就能破坏整谱而保持均匀读出。空集情形与 Cao 已撤回预印本 \cite{cao} 的命题 3 相矛盾。其推论 8 通过向量空间同构认定两个依赖重量的和式相等，而抽象同构一般不保持 Hamming 重量。这一论证问题不同于撤回说明所指的定理。
+
+概率均匀化并不代表量子动力学失去相干性。实际上，$\sqrt N U(\tau)$ 是复 Hadamard 矩阵。平凡特征标对应有限阶相位 $e^{\I\tau D}$；无理谱见证对应的相位与该相位之比具有无限阶。所以 $U(\tau)$ 的任意正整数次幂均不可能成为标量单位矩阵，尽管位置读出概率完全均匀。这清晰地区分了等概率布居与有限阶相干演化。
+
+\section{结果边界与复现}
+\begin{table}[H]
+\centering\small
+\begin{tabular}{p{.35\linewidth}p{.38\linewidth}p{.18\linewidth}}
+\toprule
+问题来源 & 原命题的限制 & 结论\\\midrule
+Mullin（2013）9.1.1 & $(\mathbb Z/q\mathbb Z)^d$，$q\ge5$，不存在混合 & 否定\\
+Godsil--Zhan（2017）Q3 & 邻接特征值均为整数 & 否定\\
+Coutinho--Guo（2024）OP 3.1 & 演化算符特征值均为单位根 & 否定\\
+Mullin 9.1.2；Godsil--Zhan Q4 & 混合时刻满足 $t/\pi\in\mathbb Q$ & 未处理\\
+\bottomrule
+\end{tabular}
+\caption{定理~\ref{main} 对原始问题的严格覆盖范围。}
+\end{table}
+当 $p=5,n=3$ 时，图的顶点数为 15625，度数为 602。此时 $W(0,e_0)=90$、$m=150$，故特定无理特征值为 $150+2\cos(2\pi/5)$。构造无需搜索图；独立精确模算术检查和 FFT 数值结果仅用作复核。本文不主张阶数或度数最优。
+Lean 主定理 \texttt{CayleyAnswer.\allowbreak counterexample\_family} 使用 Mathlib 的加法 Cayley 图、邻接矩阵与同一正时刻的矩阵指数，含复用的矩阵指数模块在内，全部 15 个模块已在 Lean 4.36.0 中完成全新编译和官方重放。公理审计仅包含标准公理 \texttt{propext}、\texttt{Classical.choice} 和 \texttt{Quot.sound}。顶点数与实际邻居集合的基数（包括五元实例）由 \texttt{CayleyPublication} 单独认证。任意纵向集合与重复时刻的推广属于解析推论，本版本未对其单独形式化。本文尚未经过期刊同行评审。
+\paragraph{AI 使用声明}
+本研究由人类研究者与 AI 系统协作完成，涉及问题选择、数学探索、形式化、计算核查、文献检索和论文组织。机器验证针对明确的形式化定理，并不代表对文献优先权的验证。
+\clearpage{\latinfont\input{references}}
+\end{document}
